@@ -134,6 +134,8 @@ Nel form del prodotto il campo **Codice a barre** accetta l'EAN stampato sull'et
 
 Chi gestisce i prodotti trova il riquadro **Unita di misura** nella colonna laterale del catalogo, con le unita disponibili e quanti prodotti usano ciascuna. Per aggiungerne una (per esempio Rotolo, simbolo rot) indicare codice, nome e simbolo; il codice usa lettere, cifre e trattino basso e non si modifica dopo la creazione. Nome e simbolo si possono correggere in ogni momento. Un'unita non piu usata si disattiva: i prodotti che la hanno la conservano, mentre i nuovi prodotti possono scegliere solo unita attive. Il **Pezzo** e l'unita base, assegnata ai prodotti creati senza indicare l'unita, e non si puo disattivare.
 
+Le quantita sono sempre numeri interi: il gestionale non vende a peso o a misura. Chi non usa chilogrammo, metro e litro puo disattivarli da questo riquadro.
+
 ### Aliquota IVA del prodotto
 
 Il campo **Aliquota IVA** del form prodotto indica l'IVA applicata alla vendita: 22%, 10%, 5%, 4% oppure Esente. Lasciando **Predefinita** il prodotto usa l'aliquota predefinita dell'azienda. Il prezzo resta IVA inclusa. L'aliquota viene fotografata sulla riga dell'ordine: cambiarla in seguito non modifica ordini e documenti gia creati. Verificare con il proprio consulente l'aliquota corretta di ciascun articolo.
