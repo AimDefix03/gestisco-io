@@ -7,15 +7,15 @@ Stato corrente del progetto. I resoconti dettagliati fino al 2026-10-24 (step 0.
 - Current step: nessuno; fase P1 chiusa con il gate G1 il 2026-10-28
 - Next eligible step: P2.1 griglie e attributi di variante, solo dopo il via libera esplicito dell'utente; validazione V1 in parallelo, da considerare prima di P2.2
 - Last completed step: gate G1 Catalogo generalista (main `7303bce`)
-- Last update: 2026-10-28
+- Last update: 2026-12-23
 - Roadmap: [ROADMAP_PRODOTTO.md](docs/ROADMAP_PRODOTTO.md), fasi P0-P11 e gate G1-G7 ([ADR 0008](docs/DECISIONS/0008-product-direction-generalist-core-apparel-pilot.md)). Storico master: 32/48 step; nessuno dei due conteggi misura la prontezza alla vendita.
 - Open P0: nessuno
 - Open P1: F-17, F-18 (P9.1), F-19 (P9.2)
 - Open P2: F-29 (P8), F-30 (P9.2)
 - Open P3: nessuno
-- PR in attesa per scelta: Dependabot #27 Apache POI 6, da rivalutare a inizio novembre o alla 6.0.1
+- PR in attesa: Dependabot #56 (strumenti frontend), da integrare per prima perche chiude gli advisory su Vite e parse5
 - Main: `7303bce` dopo #48; 12 controlli obbligatori verdi dopo il merge, job prod-like nel container Playwright
-- Dependabot 2026-10-27: patch Maven #37, #38, #39 raggruppate in #43
+- Dependabot 2026-12-23: aggiornamenti backend #53, #54, #57, #58, #59 raggruppati in #60
 
 ## Step
 
@@ -39,13 +39,14 @@ Stato corrente del progetto. I resoconti dettagliati fino al 2026-10-24 (step 0.
 
 ## Decisioni approvate
 
+- 2026-10-28, quantita sempre intere: l'utente non prevede vendite a peso o a misura. Chilogrammo, metro e litro restano voci disattivabili; restano fuori perimetro i negozi che vendono merce sfusa.
 - 2026-10-28, revisione del gate G1: le unita di misura diventano configurabili con lo step P1.7 prima di chiudere il gate; la validazione V1 con negozi di abbigliamento si svolge in parallelo a P2.1 e se ne tiene conto prima di P2.2 (modello dati delle varianti); i testi visibili dell'interfaccia passano da "Gestionale Computer" a Gestisco.IO, senza toccare package, database, volumi e variabili `GESTIONALE_*`; confermate le scelte di P1.2 (ambito di categoria con sottocategorie, codice e tipo immutabili, disattivazione invece di cancellazione).
 - 2026-10-27, P1.6 (ADR 0009): CSRF double-submit di Spring Security, cookie di sessione fino alla chiusura del browser, header `X-Session-Token` rimosso del tutto; stack E2E e prod-like serviti in HTTPS con certificato autofirmato per runner, perche WebKit rifiuta i cookie `Secure` su HTTP.
 - 2026-10-26, P1.4: prezzi IVA inclusa; scorporo una volta per aliquota con arrotondamento `HALF_UP` al centesimo, provvisorio fino alla conferma del consulente in P8; sconto per riga spostato a P3.2.
 - 2026-10-24, ADR 0008: gestionale generalista per il commercio al dettaglio, segmento pilota abbigliamento e calzature, istanza dedicata per cliente, prodotto completo e non beta; obiettivo dell'utente 2-3 mesi.
 - 2026-10-24: autorizzazione permanente a commit, push di branch dedicate e PR per gli step della roadmap di prodotto; merge sempre all'utente.
 - 2026-10-24: avanzamento autonomo tra step della stessa fase; stop obbligatorio a ogni gate, su decisioni dell'utente e su fallimenti non banali.
-- 2026-10-24: TypeScript 7 rinviato a una valutazione entro gennaio 2027; OpenPDF fermo alla 2.0.5 finche il backend resta su Java 17.
+- 2026-10-24: TypeScript 7 rinviato a una valutazione entro gennaio 2027; OpenPDF fermo alla linea 2.0 (dal 2026-12-23 la 2.0.6) finche il backend resta su Java 17.
 - 2026-10-23: ORG-6 rinviato; prove di CI in container Playwright per eliminare l'installazione apt dei browser.
 - 2026-10-18: zero approvazioni esterne obbligatorie per lo sviluppatore singolo; PR, 12 controlli, branch aggiornata e conversazioni risolte restano obbligatori.
 - Restano valide: contratto operativo del master (parte A), Java 17, monolite modulare, PostgreSQL autorevole con Flyway, diritti riservati senza licenza open source, Giovanni De Filippo responsabile delle decisioni su stock, pagamenti e storico.
@@ -72,6 +73,7 @@ Una riga per step o evento rilevante, dal piu recente.
 
 | Data | Step | PR / commit | Esito |
 |---|---|---|---|
+| 2026-12-23 | Dipendenze backend (Dependabot #53, #54, #57, #58, #59) | #60 | Spring Boot 4.2.1, Modulith 2.2.0, POI 6.0.1, OpenPDF 2.0.6, surefire 3.7.0; tolte le versioni fisse di Tomcat, pgJDBC e Log4j (Tomcat 11.0.30 corregge CVE-2026-118028); backend 364/364, PostgreSQL 105/105 |
 | 2026-10-28 | Gate G1 chiuso | `7303bce` | #47 e #48 integrate, CI su main verde (12 controlli obbligatori, Dependency review solo sulle PR). Fase P1 in 4 giorni di calendario (25-28 ottobre) contro la stima di 3-5 settimane |
 | 2026-10-28 | Nome Gestisco.IO nell'interfaccia | #48 | Solo testi visibili (titolo, accesso, workspace, autore PDF); frontend 249/249 (+1), backend 364/364 |
 | 2026-10-28 | P1.7 Unita di misura configurabili | #47 | Backend 364/364 (+4: API unita, migrazione V40), verifica per mutazione sul rifiuto delle unita disattivate; frontend 248/248 (+5); E2E locale 23/23 in HTTPS con il nuovo `units-of-measure.spec.ts` |
