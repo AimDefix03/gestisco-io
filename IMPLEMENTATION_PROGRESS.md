@@ -13,9 +13,9 @@ Stato corrente del progetto. I resoconti dettagliati fino al 2026-10-24 (step 0.
 - Open P1: F-17, F-18 (P9.1), F-19 (P9.2)
 - Open P2: F-29 (P8), F-30 (P9.2)
 - Open P3: nessuno
-- PR in attesa: Dependabot #56 (strumenti frontend), da integrare per prima perche chiude gli advisory su Vite e parse5
+- PR in attesa per scelta: nessuna
 - Main: `7303bce` dopo #48; 12 controlli obbligatori verdi dopo il merge, job prod-like nel container Playwright
-- Dependabot 2026-12-23: aggiornamenti backend #53, #54, #57, #58, #59 raggruppati in #60
+- Dependabot 2026-12-23: strumenti frontend con #56 (Vite 8.4.0, chiude gli advisory su Vite e parse5); aggiornamenti backend #53, #54, #57, #58, #59 raggruppati in #60
 
 ## Step
 
@@ -39,12 +39,13 @@ Stato corrente del progetto. I resoconti dettagliati fino al 2026-10-24 (step 0.
 
 ## Decisioni approvate
 
+- 2026-12-23: autorizzazione permanente al merge da parte dell'agente per le PR della roadmap e gli aggiornamenti Dependabot verificati, solo con tutti i controlli verdi; restano gli stop ai gate di fine fase.
 - 2026-10-28, quantita sempre intere: l'utente non prevede vendite a peso o a misura. Chilogrammo, metro e litro restano voci disattivabili; restano fuori perimetro i negozi che vendono merce sfusa.
 - 2026-10-28, revisione del gate G1: le unita di misura diventano configurabili con lo step P1.7 prima di chiudere il gate; la validazione V1 con negozi di abbigliamento si svolge in parallelo a P2.1 e se ne tiene conto prima di P2.2 (modello dati delle varianti); i testi visibili dell'interfaccia passano da "Gestionale Computer" a Gestisco.IO, senza toccare package, database, volumi e variabili `GESTIONALE_*`; confermate le scelte di P1.2 (ambito di categoria con sottocategorie, codice e tipo immutabili, disattivazione invece di cancellazione).
 - 2026-10-27, P1.6 (ADR 0009): CSRF double-submit di Spring Security, cookie di sessione fino alla chiusura del browser, header `X-Session-Token` rimosso del tutto; stack E2E e prod-like serviti in HTTPS con certificato autofirmato per runner, perche WebKit rifiuta i cookie `Secure` su HTTP.
 - 2026-10-26, P1.4: prezzi IVA inclusa; scorporo una volta per aliquota con arrotondamento `HALF_UP` al centesimo, provvisorio fino alla conferma del consulente in P8; sconto per riga spostato a P3.2.
 - 2026-10-24, ADR 0008: gestionale generalista per il commercio al dettaglio, segmento pilota abbigliamento e calzature, istanza dedicata per cliente, prodotto completo e non beta; obiettivo dell'utente 2-3 mesi.
-- 2026-10-24: autorizzazione permanente a commit, push di branch dedicate e PR per gli step della roadmap di prodotto; merge sempre all'utente.
+- 2026-10-24: autorizzazione permanente a commit, push di branch dedicate e PR per gli step della roadmap di prodotto; merge all'utente fino al 2026-12-23.
 - 2026-10-24: avanzamento autonomo tra step della stessa fase; stop obbligatorio a ogni gate, su decisioni dell'utente e su fallimenti non banali.
 - 2026-10-24: TypeScript 7 rinviato a una valutazione entro gennaio 2027; OpenPDF fermo alla linea 2.0 (dal 2026-12-23 la 2.0.6) finche il backend resta su Java 17.
 - 2026-10-23: ORG-6 rinviato; prove di CI in container Playwright per eliminare l'installazione apt dei browser.
