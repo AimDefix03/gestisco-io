@@ -2,7 +2,7 @@
 
 ## Stato e limiti
 
-Questo documento definisce l'architettura target dello Step 35. Non implementa onboarding SaaS, multi-tenancy, white-label, billing, provisioning automatico o aggiornamenti remoti.
+Questo documento definisce l'architettura prevista. Non implementa onboarding SaaS, multi-tenancy, white-label, billing, provisioning automatico o aggiornamenti remoti.
 
 Il gestionale attuale resta una singola installazione. Nessuna schermata o documentazione commerciale deve presentare le funzioni descritte come disponibili.
 

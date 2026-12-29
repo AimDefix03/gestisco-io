@@ -357,7 +357,7 @@ Modalita dedicata:
 - backup e restore possono essere confinati al database cliente;
 - RPO e RTO possono essere personalizzati.
 
-La scelta di retention, portabilita e cancellazione verra allineata alla proposta GDPR dello Step 34. Nessuna cancellazione definitiva deve essere implementata prima di quella decisione.
+La scelta di retention, portabilita e cancellazione verra allineata alla proposta GDPR. Nessuna cancellazione definitiva deve essere implementata prima di quella decisione.
 
 ## Strategia di migrazione
 
@@ -548,4 +548,4 @@ Restano intenzionalmente separate:
 - ruoli tenant personalizzabili;
 - scelta dell'orchestratore e del secret manager.
 
-Questi punti dipendono dagli Step 34 e 35 e da requisiti commerciali reali.
+Questi punti dipendono da requisiti commerciali reali.

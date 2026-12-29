@@ -121,8 +121,8 @@ Decisione: modello predefinito.
 ## Condizioni prima dell'implementazione
 
 - approvare il modello commerciale tra installazione dedicata e SaaS pooled;
-- completare la proposta GDPR e retention dello Step 34;
-- definire onboarding e provisioning dello Step 35;
+- completare la proposta GDPR e retention;
+- definire onboarding e provisioning;
 - disporre di test PostgreSQL reali per RLS e foreign key composte;
 - inventariare ogni tabella, query nativa, export, job e metrica che tratta dati tenant-owned;
 - pianificare migrazioni expand/contract e rollback provati su una copia dati.

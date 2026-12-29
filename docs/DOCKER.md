@@ -275,7 +275,7 @@ In CI il bootstrap super admin e temporaneo e confinato allo stack effimero dell
 
 ## Limiti attuali
 
-Restano fuori da questo step:
+Restano fuori:
 
 - reverse proxy TLS;
 - registry immagini;

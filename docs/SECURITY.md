@@ -103,13 +103,13 @@ Sono presenti:
 - Il processo applicativo deve ricevere la credenziale risolta in memoria; file, audit, cifratura e accesso al secret manager devono essere protetti dall'infrastruttura.
 - Il hardening Compose limita l'impatto di una compromissione ma non sostituisce patching delle immagini, isolamento del runtime, network policy e policy admission dell'orchestratore.
 - La porta management resta raggiungibile dalla rete interna dei container; in un orchestratore reale deve essere limitata ai sistemi di probe e monitoraggio tramite network policy.
-- OWASP Dependency-Check fornisce il gate CVE backend iniziale; policy licenze, SBOM firmata e SCA commerciale restano nello Step 5.1.
+- OWASP Dependency-Check fornisce il gate CVE backend iniziale; policy licenze, SBOM firmata e SCA commerciale sono da fare.
 - I payload operativi di magazzino, ordini e documenti non ricevono piu `actor` e `role`: il backend li deriva dalla sessione autenticata.
 - I documenti conservano uno snapshot dell'azienda emittente e dell'aliquota IVA; i dati storici non dipendono dalle modifiche successive alla configurazione.
 - Prefissi e lunghezza dei progressivi non possono essere modificati dopo il primo documento dell'esercizio corrente.
 - Gli export sono sincroni e materializzati in memoria, ma il backend rifiuta dataset superiori a 10.000 righe e periodi vendite oltre cinque anni.
 - Il lifecycle account e non distruttivo: disabilitazione, cambio password, reset amministrativo, revoca esplicita e cambio ruolo invalidano le sessioni; riabilitazione e username riservato preservano storico e ownership.
-- La suite PostgreSQL autorevole estesa resta pianificata nello Step 2.9; lo Step 1.3 include comunque test PostgreSQL 16 mirati sulle race tra revoca, rotazione e aggiornamento attivita.
+- Ci sono test PostgreSQL 16 mirati sulle race tra revoca, rotazione e aggiornamento attivita.
 - Il ruolo bootstrap conserva poteri amministrativi necessari all'inizializzazione; deve restare confinato al container PostgreSQL e alle procedure di emergenza. L'accesso al socket Docker o all'host database puo aggirare la separazione applicativa e richiede controlli infrastrutturali.
 - Gli ordini `UNRESOLVED` richiedono riconciliazione amministrativa futura; non vengono collegati automaticamente per somiglianza testuale e rimangono esclusi dalle viste cliente.
 - Un `SIGKILL` puo lasciare risorse temporanee del runner; il recupero e consentito soltanto tramite `scripts/ci/cleanup-docker-run.sh` con project name e run ID presenti nella diagnostica.

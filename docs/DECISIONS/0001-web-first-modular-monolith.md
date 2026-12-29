@@ -2,7 +2,7 @@
 
 ## Stato
 
-Accettata come direzione raccomandata per la roadmap.
+Accettata.
 
 ## Contesto
 
@@ -47,4 +47,4 @@ Contro: richiede disciplina nei confini dei moduli.
 - Il database deve diventare persistente e versionato.
 - Le API devono stabilizzarsi con DTO, errori, paginazione e autorizzazioni.
 - Il frontend deve essere refactorizzato in componenti e pagine.
-- Ogni step deve mantenere compatibilita o documentare breaking change.
+- Ogni modifica deve mantenere compatibilita o documentare breaking change.

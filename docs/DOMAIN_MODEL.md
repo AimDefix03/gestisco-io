@@ -1,8 +1,8 @@
 # Domain Model
 
-## Glossario della roadmap di prodotto (ADR 0008)
+## Glossario
 
-Termini usati da `ROADMAP_PRODOTTO.md` e dalle schede WB-007 - WB-010. Valgono per ogni segmento; tra parentesi l'esempio dell'abbigliamento.
+I termini valgono per ogni segmento; tra parentesi l'esempio dell'abbigliamento.
 
 | Termine | Significato |
 |---|---|
@@ -97,11 +97,11 @@ Regole attuali:
 
 ### ProductCategory
 
-Categoria configurabile e gerarchica (V36, step P1.1). Campi: codice univoco canonico e non modificabile, nome univoco tra fratelli (`parent_key` + nome canonico), categoria padre opzionale, stato attivo, date di creazione e modifica. Massimo tre livelli, nessun ciclo, nessuna eliminazione fisica. Le categorie storiche `HARDWARE` e `SOFTWARE` sono le prime due voci; ogni altro valore presente nei prodotti al momento della migrazione diventa una categoria radice.
+Categoria configurabile e gerarchica (V36). Campi: codice univoco canonico e non modificabile, nome univoco tra fratelli (`parent_key` + nome canonico), categoria padre opzionale, stato attivo, date di creazione e modifica. Massimo tre livelli, nessun ciclo, nessuna eliminazione fisica. Le categorie storiche `HARDWARE` e `SOFTWARE` sono le prime due voci; ogni altro valore presente nei prodotti al momento della migrazione diventa una categoria radice.
 
 ### ProductAttribute
 
-Attributo personalizzato di prodotto (V39, step P1.2 ridotto): informazione descrittiva definita dall'utente che non genera varianti (glossario). Campi: codice univoco canonico e non modificabile, etichetta, tipo `TEXT` o `LIST` non modificabile, elenco ordinato di voci ammesse per `LIST` (`product_attribute_options`, univoche ignorando maiuscole), categoria opzionale che limita l'attributo a quella categoria e alle sottocategorie, stato attivo. I valori stanno in `product_attribute_values` (un valore per prodotto e attributo, massimo 200 caratteri). Nessuna eliminazione fisica: un attributo disattivato non si assegna piu, i valori restano come storico e non compaiono negli export. Non sostituisce gli attributi di variante (taglia, colore) previsti in P2.
+Attributo personalizzato di prodotto (V39): informazione descrittiva definita dall'utente che non genera varianti (glossario). Campi: codice univoco canonico e non modificabile, etichetta, tipo `TEXT` o `LIST` non modificabile, elenco ordinato di voci ammesse per `LIST` (`product_attribute_options`, univoche ignorando maiuscole), categoria opzionale che limita l'attributo a quella categoria e alle sottocategorie, stato attivo. I valori stanno in `product_attribute_values` (un valore per prodotto e attributo, massimo 200 caratteri). Nessuna eliminazione fisica: un attributo disattivato non si assegna piu, i valori restano come storico e non compaiono negli export. Non sostituisce gli attributi di variante (taglia, colore) previsti in P2.
 
 ### StockMovement
 
