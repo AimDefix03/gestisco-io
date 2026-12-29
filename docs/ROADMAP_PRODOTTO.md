@@ -15,6 +15,7 @@ Stato: approvata dall'utente il 2026-10-24 con [ADR 0008](DECISIONS/0008-product
 - Invarianti gia costruite: ledger di magazzino e pagamenti, idempotenza, ownership per ID, audit, permessi lato server.
 - Java 17, monolite modulare, React/TypeScript. Eccezioni solo con decisione registrata.
 - Ogni modifica strutturale passa da migrazioni Flyway nuove e testate su database popolato.
+- Quantita sempre intere in catalogo, ordini e magazzino: la vendita a peso o a misura e fuori perimetro (decisione dell'utente del 2026-10-28).
 
 ## 3. Punto di partenza (2026-10-24)
 

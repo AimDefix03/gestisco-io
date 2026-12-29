@@ -74,9 +74,9 @@ Aggiornamenti mirati, senza soppressioni o riduzione delle soglie:
 
 Le segnalazioni dipendono anche dai prerequisiti applicativi e non equivalgono a uno sfruttamento dimostrato del gestionale. La chiusura richiede comunque scansione aggiornata e suite verdi; risultati correnti in `IMPLEMENTATION_PROGRESS.md`. Non distribuire artefatti con scan fallito o non verificato.
 
-### OpenPDF fermo alla 2.0.5 - 2026-10-23
+### OpenPDF fermo alla linea 2.0 - 2026-10-23
 
-OpenPDF 2.1.0 e successive, incluse le 3.x, sono compilate per Java 21; il backend resta su Java 17. Dependabot ignora quindi OpenPDF dalla 2.1.0 in su (`.github/dependabot.yml`). La versione 2.0.5 resta coperta dalla scansione dependency-check con soglia CVSS 7: una vulnerabilita grave pubblicata in futuro bloccherebbe la CI e richiederebbe di decidere tra mitigazione e passaggio a Java 21.
+OpenPDF 2.1.0 e successive, incluse le 3.x, sono compilate per Java 21; il backend resta su Java 17. Dependabot ignora quindi OpenPDF dalla 2.1.0 in su (`.github/dependabot.yml`). La versione 2.0.6, in uso dal 2026-12-23, resta coperta dalla scansione dependency-check con soglia CVSS 7: una vulnerabilita grave pubblicata in futuro bloccherebbe la CI e richiederebbe di decidere tra mitigazione e passaggio a Java 21.
 
 ### OWASP Dependency-Check 13 - 2026-10-23
 
@@ -89,6 +89,12 @@ Prova negativa locale, fuori dal repository: un progetto temporaneo con `log4j-c
 Il run Security `39667423941` della PR #15 ha bloccato correttamente vite 8.1.3: gravita high per la dipendenza launch-editor e due advisory del dev server (GHSA-9jrq-w75r-8gcw, GHSA-rq7h-c2jc-7f22), intervallo vulnerabile 8.0.0-8.1.5. Il 19 ottobre lo stesso audit era verde: gli advisory sono successivi.
 
 Correzione mirata: vite 8.1.6, patch della stessa linea pubblicata il 2026-10-06, con rolldown 1.1.5 nel lockfile. Scartata la 8.3.5 proposta da `npm audit fix --force`, pubblicata il giorno stesso e con cambio di minor. Nessuna soppressione o soglia modificata. Vite serve allo sviluppo e alla build; l'artefatto distribuito e statico via Nginx e non include il dev server. La segnalazione resta comunque bloccante.
+
+### Tomcat, pgJDBC e Log4j senza versione fissa - 2026-12-23
+
+Le versioni di Tomcat, pgJDBC e Log4j erano fissate nel `pom.xml` per anticipare correzioni non ancora presenti in Spring Boot. Con il tempo il blocco aveva l'effetto opposto: Tomcat restava alla 11.0.26, dentro l'intervallo di CVE-2026-118028 (GHSA-hjgg-fgrg-v37h, critica, corretta dalla 11.0.29). Anche Spring Boot 4.2.0 proposto da Dependabot porta una versione colpita, la 11.0.27.
+
+Con Spring Boot 4.2.1 le tre righe sono state rimosse e valgono le versioni gestite da Boot: Tomcat 11.0.30, pgJDBC 42.7.15, Log4j 2.26.1. La falla riguarda le regole di riscrittura di Tomcat (`RewriteValve`), che il backend non configura. Una versione va fissata di nuovo solo per una correzione urgente, e tolta appena Boot la raggiunge.
 
 ### Avvio a freddo della scansione NVD in CI
 

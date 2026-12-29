@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-23 - Aggiornamento dipendenze backend
+
+- Spring Boot 4.2.1, Spring Modulith 2.2.0, Apache POI 6.0.1, OpenPDF 2.0.6, surefire 3.7.0. Tomcat, pgJDBC e Log4j seguono le versioni gestite da Boot: Tomcat passa alla 11.0.30, che corregge CVE-2026-118028. Nessuna modifica al codice applicativo.
+- Documentata la scelta di quantita sempre intere: nessuna vendita a peso o a misura.
+
 ## 2026-10-28 - Nome Gestisco.IO nell'interfaccia
 
 - Titolo del browser, pagina di accesso, intestazione del workspace e autore dei PDF esportati mostrano Gestisco.IO al posto di "Gestionale Negozio Computer". Nomi tecnici (package, API, variabili `GESTIONALE_*`, cookie, database e volumi) invariati per compatibilita.
