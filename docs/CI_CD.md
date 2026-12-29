@@ -169,7 +169,7 @@ La pipeline non include ancora:
 - deploy automatico;
 - copertura browser completa dei moduli magazzino, documenti, account, audit e rinnovo sessione.
 
-Questi punti restano candidati per gli step successivi.
+Questi punti restano da fare.
 
 ## Comandi locali equivalenti
 

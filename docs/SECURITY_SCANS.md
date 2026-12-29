@@ -72,7 +72,7 @@ Aggiornamenti mirati, senza soppressioni o riduzione delle soglie:
 - Tomcat 11.0.26, secondo la [matrice Apache](https://tomcat.apache.org/security-11.html).
 - Vitest 4.1.11, prima linea corretta indicata dall'[advisory del manutentore](https://github.com/vitest-dev/vitest/security/advisories/GHSA-82fw-gwwq-j7x9), e aggiornamento patch di source-map-js nel lockfile. La nuova catena Vitest non dipende da tinypool.
 
-Le segnalazioni dipendono anche dai prerequisiti applicativi e non equivalgono a uno sfruttamento dimostrato del gestionale. La chiusura richiede comunque scansione aggiornata e suite verdi; risultati correnti in `IMPLEMENTATION_PROGRESS.md`. Non distribuire artefatti con scan fallito o non verificato.
+Le segnalazioni dipendono anche dai prerequisiti applicativi e non equivalgono a uno sfruttamento dimostrato del gestionale. La chiusura richiede comunque scansione aggiornata e suite verdi. Non distribuire artefatti con scan fallito o non verificato.
 
 ### OpenPDF fermo alla linea 2.0 - 2026-10-23
 
@@ -108,7 +108,7 @@ Non sono necessari nuovi segreti. La directory dati e isolata in `runner.temp`, 
 
 La fase scan ha un limite di 20 minuti e il job di 30. Il log `dependency-check.log` viene caricato insieme ai report anche in caso di errore; `bash` con `pipefail` preserva il codice di errore Maven quando l'output passa attraverso `tee`. Restano invariati `failOnError=true` e la soglia CVSS 7.0. Feed indisponibile, timeout e vulnerabilita bloccanti non producono un gate verde.
 
-Il test `RuntimeSecurityBaselineContractTest` protegge sorgente, preflight, timeout, isolamento, log e assenza di bypass. `NvdFeedFreshnessCheckTest` verifica otto casi positivi e negativi, inclusi escaping Java Properties, dati obsoleti, data futura e file assente. La verifica runtime richiede sia una scansione da cache vuota sia un fallimento con feed irraggiungibile; risultati e run aggiornati in `IMPLEMENTATION_PROGRESS.md`.
+Il test `RuntimeSecurityBaselineContractTest` protegge sorgente, preflight, timeout, isolamento, log e assenza di bypass. `NvdFeedFreshnessCheckTest` verifica otto casi positivi e negativi, inclusi escaping Java Properties, dati obsoleti, data futura e file assente. La verifica runtime richiede sia una scansione da cache vuota sia un fallimento con feed irraggiungibile.
 
 ### CodeQL
 
@@ -150,11 +150,11 @@ Gli aggiornamenti devono essere trattati come pull request normali: CI, security
 
 ## Limiti attuali
 
-Restano fuori da questo step:
+Restano fuori:
 
 - SCA professionale con policy licenze avanzate;
 - DAST contro ambiente avviato;
 - container image scanning;
 - test di sicurezza end-to-end.
 
-Questi punti sono candidati per gli step successivi.
+Questi punti sono da fare.

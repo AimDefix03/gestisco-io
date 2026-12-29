@@ -1,6 +1,6 @@
 # Gestionale Web
 
-Prima base della migrazione del gestionale da applicazione Swing a web app moderna.
+Backend e frontend di Gestisco.IO.
 
 ## Struttura
 
@@ -97,11 +97,3 @@ npm run dev
 ```
 
 Il frontend usa il proxy Vite verso `http://localhost:8080`.
-
-## Prossimi step
-
-1. Introdurre backup e restore PostgreSQL.
-2. Aggiungere secret scanning dedicato e policy licenze.
-3. Aggiungere rate limiting infrastrutturale.
-4. Estendere gli smoke test end-to-end a magazzino, documenti, account e audit.
-5. Preparare registry immagini e deploy dimostrativo.

@@ -45,6 +45,6 @@ class MultiTenancyArchitectureProposalTest {
                 .contains("connessione del pool riutilizzata non conserva il tenant precedente")
                 .contains("idempotency key uguale in tenant diversi non collide")
                 .contains("il tenant predefinito preserva l'installazione singola")
-                .contains("Step 34 e 35");
+                .contains("requisiti commerciali reali");
     }
 }

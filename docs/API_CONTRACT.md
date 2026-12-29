@@ -227,7 +227,7 @@ Le modifiche sensibili devono registrare un riepilogo operativo chiaro senza inc
 
 ## Aliquote IVA
 
-- `GET /api/vat-rates` richiede `MANAGE_INVENTORY` e restituisce le aliquote ordinate con `code`, `rate`, `nature` (natura di esenzione, per esempio `N4`, solo per aliquota zero), `description`, `defaultRate` e `active`. Le aliquote iniziali sono `IVA22`, `IVA10`, `IVA5`, `IVA4` ed `ESENTE`; in questo step non esistono endpoint di modifica.
+- `GET /api/vat-rates` richiede `MANAGE_INVENTORY` e restituisce le aliquote ordinate con `code`, `rate`, `nature` (natura di esenzione, per esempio `N4`, solo per aliquota zero), `description`, `defaultRate` e `active`. Le aliquote iniziali sono `IVA22`, `IVA10`, `IVA5`, `IVA4` ed `ESENTE`; per ora non esistono endpoint di modifica.
 
 ## Categorie di prodotto
 
@@ -415,7 +415,7 @@ Tutti gli endpoint report richiedono una sessione valida e il permesso `VIEW_REP
 - `CANCELED` preserva quantita e ricezioni gia registrate e chiude soltanto il residuo; `RECEIVED` e raggiunto solo quando tutte le righe sono complete.
 - Le capability `canSend`, `canReceive` e `canCancel` vengono calcolate dal backend usando permesso e stato persistito.
 - Le mutazioni producono audit nella categoria `PURCHASE` e rispettano il contratto idempotente condiviso.
-- Lo Step 4.1 non produce movimenti di magazzino, variazioni di giacenza, valorizzazioni costo, fatture passive o pagamenti.
+- Un ordine fornitore non produce movimenti di magazzino, variazioni di giacenza, valorizzazioni costo, fatture passive o pagamenti.
 
 ## Errori
 

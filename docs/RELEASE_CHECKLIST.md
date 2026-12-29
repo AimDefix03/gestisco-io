@@ -121,7 +121,7 @@ Non certifica idoneita a produzione reale, conformita fiscale, legale o GDPR.
 - `docs/SECURITY_SCANS.md` aggiornato se cambiano scanner, soglie o policy.
 - `docs/SECURITY.md` aggiornato se cambiano controlli o rischi.
 - `docs/SECRET_ROTATION.md` aggiornato se cambiano secret, mount o procedure operative.
-- `docs/ROADMAP.md` aggiornato con stato e prossimo step.
+- `docs/ROADMAP.md` aggiornata.
 - `docs/CHANGELOG.md` aggiornato con le modifiche rilevanti.
 - `docs/USER_MANUAL.md` coerente con ruoli, permessi e flussi correnti.
 - `README.md` e `web/README.md` coerenti con l'avvio reale.

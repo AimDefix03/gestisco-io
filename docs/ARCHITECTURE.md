@@ -17,7 +17,7 @@ Il repository contiene:
 
 ## Stack verificato
 
-Il checkout corrente e `/Users/aim_defix/Developer/Gestisco.IO` (dal 2026-10-26, fuori da iCloud Drive). Il legacy Swing e separato: non esistono piu `src/` e `pom-legacy.xml` nella root web. La cronologia comune e conservata; la separazione non e ancora committata. Vedere [layout locale](LOCAL_LAYOUT.md) e [identita e compatibilita](GESTISCO_IDENTITY_ADDENDUM.md).
+La versione desktop in Java Swing da cui nasce il progetto sta in un [repository separato](https://github.com/AimDefix03/gestionale-negozio-computer).
 
 Backend web:
 
@@ -158,4 +158,4 @@ Motivazione:
 
 ## Legacy Swing
 
-La parte Swing e congelata in `/Users/aim_defix/Desktop/GestionaleNegozioComputer`, dove si trova la build esplicita `pom-legacy.xml`. Non e una dipendenza del web e non riceve nuove funzionalita commerciali. ORG-3 ha verificato build e test indipendenti nelle due cartelle; questa prova non equivale a parita funzionale validata da un operatore. L'originale con nome puntato e spazio finale resta soltanto per rollback.
+La versione Swing non riceve nuove funzioni e non è una dipendenza della parte web.

@@ -2,15 +2,15 @@
 
 ## Stato
 
-Accettata dall'utente il 2026-10-27 per lo step P1.6 della roadmap di prodotto. Sostituisce l'[ADR 0004](0004-browser-session-token-and-csrf.md), che resta come storico.
+Accettata il 2026-10-27. Sostituisce l'[ADR 0004](0004-browser-session-token-and-csrf.md), che resta come storico.
 
 ## Contesto
 
-Con l'ADR 0004 il token di sessione restava nella memoria JavaScript e viaggiava nell'header `X-Session-Token`: ricaricare la pagina o aprire un link richiedeva un nuovo login, e un XSS poteva leggere il token (rischio R-024). Lo step P1.5 ha dato un indirizzo a ogni pagina; per usarli davvero la sessione deve sopravvivere alla ricarica senza diventare leggibile da JavaScript. L'ADR 0004 poneva come condizioni del passaggio a cookie: cambiamento atomico, protezione CSRF, TLS, test browser e piano di rollback.
+Con l'ADR 0004 il token di sessione restava nella memoria JavaScript e viaggiava nell'header `X-Session-Token`: ricaricare la pagina o aprire un link richiedeva un nuovo login, e un XSS poteva leggere il token. Ogni pagina ora ha un indirizzo; per usarli davvero la sessione deve sopravvivere alla ricarica senza diventare leggibile da JavaScript. L'ADR 0004 poneva come condizioni del passaggio a cookie: cambiamento atomico, protezione CSRF, TLS, test browser e piano di rollback.
 
 ## Decisione
 
-Decisioni dell'utente del 2026-10-27: protezione CSRF double-submit di Spring Security, cookie fino alla chiusura del browser, rimozione completa dell'header.
+Scelte: protezione CSRF double-submit di Spring Security, cookie fino alla chiusura del browser, rimozione completa dell'header.
 
 1. **Cookie di sessione** `__Host-gestionale_session`: `HttpOnly`, `Secure`, `SameSite=Strict`, `Path=/`, senza `Domain`, `Max-Age` o `Expires`. Il browser lo elimina alla chiusura; scadenza assoluta, timeout di inattivita, revoca e rotazione restano lato server come prima. Il database conserva solo l'hash SHA-256 del token.
 2. **Token non accessibile a JavaScript.** Login, rinnovo e `GET /api/accounts/session` restituiscono `user` ed `expiresAt` senza token. Al caricamento il frontend chiama `GET /api/accounts/session` e, se il cookie e valido, ripristina la sessione senza login.
@@ -37,7 +37,7 @@ Utile per script e integrazioni, ma raddoppia i percorsi di autenticazione e las
 ## Conseguenze
 
 - Ricaricare la pagina, aprire un link diretto o una nuova scheda non richiede il login finche la sessione e valida; chiudere il browser la termina.
-- Un XSS non puo piu leggere il token di sessione, ma puo ancora inviare richieste autenticate dalla pagina compromessa: CSP senza `unsafe-inline`/`unsafe-eval`, sanitizzazione e controllo delle dipendenze restano necessari. R-024 e chiuso per la lettura del token.
+- Un XSS non puo piu leggere il token di sessione, ma puo ancora inviare richieste autenticate dalla pagina compromessa: CSP senza `unsafe-inline`/`unsafe-eval`, sanitizzazione e controllo delle dipendenze restano necessari.
 - Contratto API cambiato in modo incompatibile: corpo di login e rinnovo senza `token`, header non piu accettato, CSRF obbligatorio sulle richieste che modificano dati.
 - Rollback: ripristinare insieme backend e frontend della versione precedente; le sessioni nel database restano valide, gli utenti rifanno il login perche il vecchio frontend non conosce il cookie. Nessuna migrazione di schema coinvolta.
 
